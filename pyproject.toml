@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devpulse"
-version = "0.1.0"
-description = "A lightweight developer project health scanner."
+version = "0.2.0"
+description = "An open-source project health and maintainer-readiness toolkit."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [{ name = "DevPulse Contributors" }]
-keywords = ["developer-tools", "code-quality", "security", "dependencies", "cli"]
+keywords = ["open-source", "maintainer-tools", "community-health", "code-quality", "security", "dependencies", "cli"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
