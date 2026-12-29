@@ -36,7 +36,7 @@ class ScanResult:
     def to_dict(self) -> dict[str, Any]:
         return {
             "tool": "devpulse",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "root": str(self.root),
             "score": self.score,
             "files_scanned": self.files_scanned,
