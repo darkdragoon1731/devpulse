@@ -34,7 +34,7 @@ jobs:
         run: devpulse . --format json --output devpulse-report.json
       - name: Upload health report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: devpulse-report-py${{ matrix.python-version }}
           path: devpulse-report.json
