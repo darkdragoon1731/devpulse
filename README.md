@@ -10,7 +10,7 @@ DevPulse helps maintainers spot avoidable project risks and contributor-experien
 
 | Area | Examples |
 | --- | --- |
-| Dependencies | Unpinned and duplicate entries in common Python requirements files |
+| Dependencies | Unpinned and duplicate entries in Python requirements files and static `pyproject.toml` dependency lists |
 | Secret hygiene | Likely credentials in text files, with matched values redacted |
 | Repository configuration | Missing README, license, ignore file, or project manifest; risky workflow patterns |
 | Python quality | Syntax errors, long lines, large source files, and TODO/FIXME markers |
@@ -92,6 +92,12 @@ jobs:
 ```
 
 Review workflow permissions and pin third-party Actions to full commit SHAs according to your organization's security policy before using this in production.
+
+## Python dependencies
+
+DevPulse checks `requirements.txt`, `requirements-dev.txt` and `requirements-prod.txt` together. It also reads static PEP 621 entries in `[project].dependencies` and each `[project.optional-dependencies]` list in `pyproject.toml`. Each TOML list is checked separately, so the same package can appear in different extras. TOML findings use a group and a one-based item number because the parser does not provide source lines.
+
+These are text checks for repeated names and missing version constraints. They do not evaluate environment markers, resolve URLs, load dynamic dependencies or run a build backend. Unreadable or malformed TOML, non-list groups and non-string entries are skipped.
 
 ## How scanning works
 
